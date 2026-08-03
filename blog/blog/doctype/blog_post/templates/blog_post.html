@@ -1,7 +1,7 @@
 {% extends "templates/web.html" %}
 
 {% block meta_block %}
-	{% include "templates/includes/meta_block.html" %}
+{% include "templates/includes/meta_block.html" %}
 {% endblock %}
 
 {% block page_content %}
@@ -18,6 +18,8 @@
 			<p class="blog-intro">
 				{{ blog_intro }}
 			</p>
+
+
 			<div class="text-muted">
 				<time datetime="{{ published_on }}">{{ frappe.format_date(published_on) }}</time>
 				{%- if read_time -%}
@@ -26,6 +28,10 @@
 				{%- endif -%}
 			</div>
 		</div>
+
+
+		<a href="/api/method/frappe.utils.print_format.download_pdf?doctype=Blog%20Post&name={{ name }}&format=Blog%20PDF"
+			class="btn btn-primary btn-sm mt-2">Export PDF</a>
 		<hr class="my-5">
 		<div itemprop="articleBody" class="from-markdown">
 			{{ content }}
@@ -33,27 +39,27 @@
 		<!-- end blog content -->
 	</article>
 	{%- if enable_cta -%}
-		{{ web_block(
-			"Section With Small CTA",
-			values=cta,
-			add_container=0,
-			add_top_padding=0,
-			add_bottom_padding=0,
-			css_class="my-5"
-		) }}
+	{{ web_block(
+	"Section With Small CTA",
+	values=cta,
+	add_container=0,
+	add_top_padding=0,
+	add_bottom_padding=0,
+	css_class="my-5"
+	) }}
 	{%- endif -%}
 	<div class="blog-footer">
 		<div class="blog-feedback">
 			{% if not disable_likes %}
-				{% include 'templates/includes/likes/likes.html' %}
+			{% include 'templates/includes/likes/likes.html' %}
 			{% endif %}
 		</div>
 		{% if social_links %}
-			<div>
-				{% for link in social_links %}
-					<a href="{{ link.link }}" class="text-muted ml-2 fa fa-{{ link.icon }}" target="_blank"></a>
-				{% endfor %}
-			</div>
+		<div>
+			{% for link in social_links %}
+			<a href="{{ link.link }}" class="text-muted ml-2 fa fa-{{ link.icon }}" target="_blank"></a>
+			{% endfor %}
+		</div>
 		{% endif %}
 		<div>
 			{{ _('Published on') }} <time datetime="{{ published_on }}">{{ frappe.format_date(published_on) }}</time>
@@ -61,14 +67,14 @@
 	</div>
 
 	{% if blogger_info %}
-		<hr class="mt-2 mb-5">
-		{% include "templates/includes/blog/blogger.html" %}
+	<hr class="mt-2 mb-5">
+	{% include "templates/includes/blog/blogger.html" %}
 	{% endif %}
 
 	{% if not disable_comments %}
-		<div class="blog-comments">
-			{% include 'templates/includes/comments/comments.html' %}
-		</div>
+	<div class="blog-comments">
+		{% include 'templates/includes/comments/comments.html' %}
+	</div>
 	{% endif %}
 
 </div>

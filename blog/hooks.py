@@ -14,7 +14,7 @@ app_license = "mit"
 add_to_apps_screen = [
 	{
 		"name": "blog",
-		"logo": "/assets/blog/blog.svg",
+		"logo": "/assets/blog/blog.png",
 		"title": "Blog",
 		"route": "/app/blog",
 		"has_permission": "blog.check_app_permission",
